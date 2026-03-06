@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+
+<body>
+    <canvas id="c"></canvas>
+    <script>
+        const svgString = `<svg width="32" height="32" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+  <g transform="translate(4, 4)">
+    <path d="M10 9V5L3 12L10 19V14.9C15 14.9 18.5 16.5 21 20C20 15 17 10 10 9Z" fill="#1a73e8"/>
+    <path d="M19 4L20 7L23 8L20 9L19 12L18 9L15 8L18 7L19 4Z" fill="#1a73e8"/>
+  </g>
+</svg>`;
+
+        async function saveIcon(size) {
+            return new Promise((resolve) => {
+                const canvas = document.getElementById('c');
+                canvas.width = size;
+                canvas.height = size;
+                const ctx = canvas.getContext('2d');
+
+                const img = new Image();
+                const svgMatch = svgString.replace(/width="32" height="32"/, `width="${size}" height="${size}"`);
+                const blob = new Blob([svgMatch], { type: 'image/svg+xml;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+
+                img.onload = async () => {
+                    ctx.clearRect(0, 0, size, size);
+                    ctx.drawImage(img, 0, 0, size, size);
+                    const dataUrl = canvas.toDataURL('image/png');
+
+                    await fetch('http://127.0.0.1:8999', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                        body: `filename=icon${size}.png&image=${encodeURIComponent(dataUrl)}`
+                    });
+                    URL.revokeObjectURL(url);
+                    resolve();
+                };
+                img.src = url;
+            });
+        }
+
+        (async function () {
+            await saveIcon(16);
+            await saveIcon(48);
+            await saveIcon(128);
+            window.close();
+        })();
+    </script>
+</body>
+
+</html>

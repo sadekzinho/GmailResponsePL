@@ -1,0 +1,146 @@
+/* Gmail injected elements */
+.gemini-pl-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background-color: transparent;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    margin-left: 8px;
+    transition: background-color 0.15s;
+    user-select: none;
+    position: relative;
+    z-index: 100;
+    vertical-align: middle;
+}
+
+.gemini-pl-btn:hover {
+    background-color: #f1f3f4;
+}
+
+/* Prompt Overlay */
+.gemini-pl-overlay {
+    position: absolute;
+    z-index: 9999;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    border: 1px solid #dadce0;
+    padding: 12px;
+    width: 350px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-family: inherit;
+}
+
+.gemini-pl-overlay-header {
+    font-weight: 500;
+    font-size: 14px;
+    color: #202124;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.gemini-pl-overlay-close {
+    cursor: pointer;
+    color: #5f6368;
+    font-size: 16px;
+    line-height: 1;
+}
+
+.gemini-pl-overlay-close:hover {
+    color: #202124;
+}
+
+.gemini-pl-input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px;
+    border: 1px solid #dadce0;
+    border-radius: 4px;
+    font-size: 13px;
+    resize: vertical;
+    min-height: 60px;
+    outline: none;
+}
+
+.gemini-pl-input:focus {
+    border-color: #1a73e8;
+}
+
+.gemini-pl-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+.gemini-pl-btn-secondary {
+    background: transparent;
+    border: none;
+    color: #5f6368;
+    cursor: pointer;
+    padding: 6px 12px;
+    border-radius: 4px;
+    font-weight: 500;
+    font-size: 13px;
+}
+
+.gemini-pl-btn-secondary:hover {
+    background-color: #f1f3f4;
+}
+
+.gemini-pl-btn-primary {
+    background: #1a73e8;
+    border: none;
+    color: white;
+    cursor: pointer;
+    padding: 6px 16px;
+    border-radius: 4px;
+    font-weight: 500;
+    font-size: 13px;
+}
+
+.gemini-pl-btn-primary:hover {
+    background: #1557b0;
+}
+
+.gemini-pl-btn-primary:disabled {
+    background: #dadce0;
+    cursor: not-allowed;
+}
+
+.gemini-pl-spinner {
+    display: none;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    border-top: 2px solid white;
+    width: 14px;
+    height: 14px;
+    animation: spin 1s linear infinite;
+    margin-right: 6px;
+}
+
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+.gemini-pl-loading .gemini-pl-spinner {
+    display: inline-block;
+}
+
+.gemini-pl-error {
+    color: #d93025;
+    font-size: 12px;
+    margin-top: -5px;
+    display: none;
+}
